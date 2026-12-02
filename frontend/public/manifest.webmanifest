@@ -1,0 +1,18 @@
+{
+  "name": "AlgoDesk — Options Cockpit",
+  "short_name": "AlgoDesk",
+  "description": "Nifty/Sensex index-options paper-trading cockpit with real market data, strategies, analytics and an AI copilot.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#05060b",
+  "theme_color": "#0b0c12",
+  "categories": ["finance", "productivity"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

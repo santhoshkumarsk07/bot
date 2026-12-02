@@ -1,0 +1,41 @@
+# Organizational-grade stack: Postgres + API + web.
+# Set strong secrets via a .env file next to this compose file before deploying.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: algodesk
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: algodesk
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U algodesk"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://algodesk:${POSTGRES_PASSWORD:-change-me}@db:5432/algodesk
+      SECRET_KEY: ${SECRET_KEY:-change-me-long-random}
+      FERNET_KEY: ${FERNET_KEY:-}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+      ALLOW_LIVE_TRADING: ${ALLOW_LIVE_TRADING:-false}
+      SCHEDULER_ENABLED: ${SCHEDULER_ENABLED:-false}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  web:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  pgdata:
